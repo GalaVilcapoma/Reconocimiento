@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>AI Face Recognition System</title>
+
+<script defer src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script defer src="script.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#020617;
+color:rgb(2, 255, 15);
+height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.title{
+font-size:22px;
+font-weight:600;
+}
+
+.statusBar{
+display:flex;
+gap:25px;
+font-size:14px;
+color:#94a3b8;
+}
+
+/* LAYOUT */
+
+.container{
+display:flex;
+flex:1;
+padding:30px;
+gap:30px;
+}
+
+/* CAMERA */
+
+.cameraBox{
+position:relative;
+background:#000;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 20px 60px rgba(0,0,0,0.8);
+}
+
+video{
+display:block;
+border-radius:12px;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+/* AI SCANNING */
+
+.scanLine{
+position:absolute;
+width:100%;
+height:2px;
+background:rgba(34,197,94,0.7);
+animation:scan 3s linear infinite;
+}
+
+@keyframes scan{
+
+0%{top:0;}
+100%{top:100%;}
+
+}
+
+/* SIDE PANEL */
+
+.panel{
+width:360px;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+/* CARD */
+
+.card{
+background:#020617;
+border:1px solid rgba(255,255,255,0.05);
+border-radius:12px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* STATUS */
+
+.row{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+font-size:14px;
+}
+
+.green{
+color:#22c55e;
+}
+
+.blue{
+color:#3b82f6;
+}
+
+/* DETECTIONS */
+
+.log{
+max-height:250px;
+overflow:auto;
+margin-top:10px;
+font-size:14px;
+}
+
+.log div{
+padding:6px;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+/* BUTTON */
+
+button{
+margin-top:10px;
+padding:12px;
+border:none;
+border-radius:8px;
+background:linear-gradient(135deg,#f80505,#08f57e);
+color:rgb(255, 255, 255);
+cursor:pointer;
+transition:.25s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 20px rgba(236, 36, 1, 0.986);
+}
+
+/* SCROLL */
+
+.log::-webkit-scrollbar{
+width:6px;
+}
+
+.log::-webkit-scrollbar-thumb{
+background:#ee0606;
+border-radius:3px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="title">AI Face Recognition System</div>
+
+<div class="statusBar">
+
+<div>Camera: <span class="green">Active</span></div>
+
+<div id="fps">FPS: --</div>
+
+<div>Faces: <span id="faceCount" class="blue">0</span></div>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="cameraBox">
+
+<video id="video" width="720" height="560" autoplay muted></video>
+
+<div class="scanLine"></div>
+
+</div>
+
+<div class="panel">
+
+<div class="card">
+
+<h3>System Status</h3>
+
+<div class="row">
+<span>Camera</span>
+<span class="green">Active</span>
+</div>
+
+<div class="row">
+<span>AI Model</span>
+<span class="green">Loaded</span>
+</div>
+
+<div class="row">
+<span>Recognition</span>
+<span class="green">Running</span>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Detected People</h3>
+
+<div id="log" class="log"></div>
+
+</div>
+
+<div class="card">
+
+<h3>Controls</h3>
+
+<button onclick="capture()">Capture Photo</button>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
